@@ -122,10 +122,10 @@ h1 { font: 700 clamp(26px, 4.2vw, 40px)/1.1 var(--font-display); margin: 0; lett
 <script>
 
 const CONTACT = {
-  email: "gboadasmoreira@gmail.com",      // ej. "nombre@dominio.com"
-  telefono: "+34 624675371",   // ej. "+34 600 000 000"
-  github: "https://github.com/Ruptus360",     // ej. "https://github.com/tu-usuario"
-     // ej. "https://www.linkedin.com/in/tu-perfil" (opcional)
+  email: "gboadasmoreira@gmail.com",      
+  telefono: "+34 624675371",   
+  github: "https://github.com/Ruptus360",    
+     
 };
 
 const HUB = {
@@ -198,7 +198,7 @@ const pos = NODES.map((n, i) => {
 });
 const poly = (k) => pos.map(p => `${CX + (p.x - CX) * k},${CY + (p.y - CY) * k}`).join(" ");
 
-/* Fondo cenital: puntos, anillos pentagonales y marcas de grados */
+/* Fondo cenital */
 const bg = el("g", {}, svg);
 for (let x = 40; x < 1000; x += 40) for (let y = 40; y < 1000; y += 40) el("circle", { cx: x, cy: y, r: 1.6, class: "dot" }, bg);
 [0.36, 0.68, 1.22].forEach(k => el("polygon", { points: poly(k), class: "ring" }, bg));
