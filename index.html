@@ -131,7 +131,7 @@ const CONTACT = {
 const HUB = {
   id: "perfil", code: "GB", sub: "¿QUIÉN SOY?", name: "¿Quién soy?",
   title: "¿Quién soy?",
-  text: "Perfil técnico especializado en redes, ciberseguridad defensiva, hardening de páginas web y aplicaciones, infraestructuras cloud y virtualizadas y desarrollo web full-stack. Experiencia práctica en administración de sistemas Linux, despliegue de servicios telemáticos en AWS y entornos virtualizados, programación en varios lenguajes y ejecución local de modelos y agentes de IA para automatización y soporte técnico. Enfoque analítico, rigor técnico y capacidad de resolución de problemas en entornos IT.",
+  text: "Perfil técnico especializado en redes, ciberseguridad defensiva, hardening de páginas web y aplicaciones, infraestructuras cloud y virtualizadas y desarrollo web full-stack. Experiencia práctica en administración de sistemas Linux, despliegue de servicios telemáticos en la nube (AWS, Microsoft Azure, ...) y en entornos virtualizados (VirtualBox, VMware, ...), programación en varios lenguajes y ejecución local de modelos y agentes de IA para automatización y soporte técnico. Enfoque analítico, rigor técnico y capacidad de resolución de problemas en entornos IT.",
   formacion: ["Grado en Ingeniería en Tecnologías de Telecomunicación / Ingeniería Telemática", "Universidad de Alcalá (UAH), Madrid"],
   idiomas: [["Español", "Nativo"], ["Inglés", "C1 · documentación técnica y comunicación profesional"], ["Francés", "B2"]]
 };
@@ -139,12 +139,12 @@ const HUB = {
 const NODES = [
   { id: "sec", code: "SEC", name: ["Ciberseguridad", "& Hardening"],
     title: "Ciberseguridad defensiva y hardening web",
-    text: "Hardening de aplicaciones y páginas web, auditoría defensiva de redes y bastionado de sistemas Linux (Kali, Debian, Ubuntu Server).",
+    text: "Hardening de aplicaciones y páginas web, auditoría defensiva de redes y bastionado de sistemas en entornos Linux (Kali, Debian, Ubuntu Server, ...).",
     items: [
       ["Securización de aplicaciones web", "Medidas de hardening en servidor y capa de aplicación: rutas protegidas con autenticación, gestión segura de sesiones, validación estricta de entradas y consultas SQL parametrizadas contra SQLi y XSS."],
-      ["Bastión y administración Linux", "Configuración segura de Ubuntu Server y Debian, gestión de permisos y servicios de red, y uso de herramientas de auditoría y diagnóstico en Kali Linux."]
+      ["Bastión y administración Linux", "Configuración segura de servidores en entornos Linux (Debian, Ubuntu Server, ...), gestión de permisos y servicios de red, y uso de herramientas de auditoría y diagnóstico (Kali Linux, ...)."]
     ],
-    tags: ["Hardening web", "Control de acceso", "Sesiones", "SQLi / XSS", "Kali", "Debian", "Ubuntu Server"] },
+    tags: ["Hardening web", "Control de acceso", "Sesiones", "SQLi / XSS", "Entornos Linux (Kali, Debian, Ubuntu, ...)", "Bastionado de servidores"] },
   { id: "net", code: "NET", name: ["Redes", "y Protocolos"],
     title: "Redes y protocolos",
     text: "Configuración, diagnóstico y auditoría de infraestructuras de red, con análisis de tráfico y protocolos.",
@@ -156,10 +156,10 @@ const NODES = [
     title: "Cloud y virtualización",
     text: "Despliegue y gestión de recursos en la nube y administración de entornos virtualizados multi-máquina.",
     items: [
-      ["Despliegue cloud y entornos virtualizados", "Provisión y gestión de recursos y servicios en AWS y otras plataformas, y laboratorios multi-máquina con redes virtuales, snapshots y aislamiento de servicios."],
-      ["Control de versiones", "Flujo de trabajo colaborativo con Git y GitHub."]
+      ["Despliegue cloud y entornos virtualizados", "Provisión y gestión de recursos y servicios en plataformas cloud (AWS, Microsoft Azure, ...), y laboratorios multi-máquina (VirtualBox, VMware, ...) con redes virtuales, snapshots y aislamiento de servicios."],
+      ["Control de versiones", "Flujo de trabajo colaborativo con sistemas de control de versiones (Git, GitHub, ...)."]
     ],
-    tags: ["AWS", "VirtualBox", "Redes virtuales", "Snapshots", "Git / GitHub"] },
+    tags: ["Cloud (AWS, Azure, ...)", "Virtualización (VirtualBox, VMware, ...)", "Redes virtuales", "Snapshots", "Control de versiones (Git, ...)"] },
   { id: "ai", code: "IA", name: ["IA aplicada", "en local"],
     title: "Modelos de IA y agentes en local",
     text: "Instalación, configuración e inferencia de modelos LLM en hardware propio, con agentes de IA integrados en desarrollo y automatización.",
@@ -170,13 +170,13 @@ const NODES = [
     tags: ["LLMs locales", "Agentes de IA", "Automatización"] },
   { id: "dev", code: "DEV", name: ["Desarrollo", "y Bases de datos"],
     title: "Desarrollo full-stack y servicios telemáticos",
-    text: "Python (Flask, APIs REST, POO, automatización), JavaScript (AJAX, jQuery, SSE), C, HTML5, CSS3 y SQL (MariaDB / MySQL con consultas parametrizadas).",
+    text: "Python (aplicaciones web con frameworks como Flask, ...; APIs REST, POO, automatización), JavaScript (jQuery y otras librerías; AJAX, JSON, SSE), C, HTML5, CSS3 y SQL con bases de datos relacionales (MariaDB, MySQL, ...) administradas con herramientas como phpMyAdmin, ... y consultas parametrizadas.",
     items: [
-      ["Arquitectura cliente-servidor y tiempo real", "Aplicaciones web dinámicas conectadas a bases de datos relacionales, con comunicación asíncrona mediante AJAX y flujo de datos en vivo con Server-Sent Events."],
-      ["Servicios y APIs REST", "Interfaces en Python para consumir y publicar endpoints REST, sincronización automática de datos entre dispositivos o emuladores y persistencia transaccional en SQL."],
+      ["Arquitectura cliente-servidor y tiempo real", "Aplicaciones web dinámicas conectadas a bases de datos relacionales, con comunicación asíncrona (AJAX), intercambio de datos (JSON) y flujo de datos en tiempo real (Server-Sent Events, SSE)."],
+      ["Servicios y APIs REST", "Interfaces en Python para consumir y publicar endpoints REST (JSON), sincronización automática de datos entre dispositivos o emuladores y persistencia transaccional en SQL."],
       ["Desarrollo modular", "Código limpio en Python, JavaScript y C siguiendo buenas prácticas de ingeniería de software."]
     ],
-    tags: ["Python", "Flask", "REST", "JavaScript", "jQuery", "AJAX", "SSE", "C", "HTML5 / CSS3", "MariaDB / MySQL"] }
+    tags: ["Python (Flask, ...)", "JavaScript (jQuery y otras librerías)", "AJAX", "JSON", "SSE", "C", "SQL (MariaDB, MySQL, ...)", "Gestión de BBDD (phpMyAdmin, ...)", "APIs REST", "HTML5 / CSS3"] }
 ];
 
 const NS = "http://www.w3.org/2000/svg";
