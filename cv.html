@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Boadas Moreira</title>
+<meta name="claude:search" content="Web personal y CV interactivo de Gabriel Boadas Moreira, ingeniero de telecomunicación. Un mapa cenital de nodos sobre fondo blanco con cinco puntos pentagonales: ciberseguridad, redes, cloud, IA local y desarrollo. Al pulsar un nodo se abre su detalle. Alternativa a un perfil de LinkedIn.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CV interactivo de Gabriel Boadas Moreira: redes, ciberseguridad defensiva, cloud, IA en local y desarrollo full-stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: vista cenital. Pentágono de 5 nodos de competencia alrededor de un nodo central de perfil; panel de detalle al lado (apilado en móvil). */
+:root {
+  --bg: #ffffff;
+  --ink: #0e2a47;
+  --muted: #587491;
+  --blue-50: #f2f9fe;
+  --blue-100: #e0f0fc;
+  --blue-200: #c2e1f8;
+  --blue-400: #82c0ee;
+  --blue-600: #2e86c9;
+  --font-display: "Sora", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: auto; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--font-body);
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px 40px; grid-template-columns: minmax(0, 1fr); }
+header { min-width: 0; }
+.kicker { font: 500 11px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+h1 { font: 700 clamp(26px, 4.2vw, 40px)/1.1 var(--font-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.tagline { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+.who { margin-top: 14px; font: 600 14px var(--font-display); color: var(--ink); background: var(--blue-100); border: 1px solid var(--blue-200); border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: background .2s; }
+.who:hover { background: var(--blue-200); }
+.who[aria-pressed="true"] { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
+.who:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stage { min-width: 0; }
+.stage svg { display: block; width: 100%; height: auto; max-height: 86vh; margin: 0 auto; }
+
+/* SVG */
+.ring { fill: none; stroke: var(--blue-200); stroke-width: 1.5; stroke-dasharray: 3 9; }
+.tick { stroke: var(--blue-200); stroke-width: 1.5; }
+.dot { fill: var(--blue-200); }
+.spoke { stroke: var(--blue-200); stroke-width: 2; }
+.edge { fill: none; stroke: var(--blue-400); stroke-width: 2.5; stroke-dasharray: 5 11; animation: flow 2.4s linear infinite; transition: stroke .2s; }
+.edge.on { stroke: var(--blue-600); stroke-width: 3.5; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+.node { cursor: pointer; outline: none; }
+.node .halo { fill: var(--blue-50); stroke: var(--blue-100); stroke-width: 2; transition: all .2s; }
+.node .disc { fill: var(--blue-100); stroke: var(--blue-400); stroke-width: 2.5; transition: all .2s; }
+.node .code { font: 500 22px var(--font-mono); letter-spacing: .06em; fill: var(--blue-600); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.node .name { font: 600 28px var(--font-display); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.node:hover .disc, .node:focus-visible .disc { fill: var(--blue-200); }
+.node:hover .halo, .node:focus-visible .halo { fill: var(--blue-100); }
+.node:focus-visible .disc { stroke: var(--ink); stroke-width: 3.5; }
+.node.sel .disc { fill: var(--blue-600); stroke: var(--blue-600); }
+.node.sel .code { fill: #fff; }
+.node.sel .halo { fill: var(--blue-200); stroke: var(--blue-400); }
+.node.hub .code { font: 700 52px var(--font-display); letter-spacing: -.02em; }
+.node.hub .sub { font: 500 20px var(--font-mono); letter-spacing: .1em; fill: var(--muted); text-anchor: middle; pointer-events: none; }
+.compass { font: 500 20px var(--font-mono); fill: var(--blue-400); text-anchor: middle; }
+
+/* Panel */
+.panel { min-width: 0; background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: 18px; padding: 26px 26px 28px; align-self: start; }
+.panel .fade { animation: fade .28s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel h2 { font: 700 clamp(20px, 2.6vw, 26px)/1.2 var(--font-display); margin: 0 0 10px; letter-spacing: -.01em; text-wrap: balance; }
+.panel p { margin: 0 0 14px; }
+.panel h3 { font: 500 11px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.items li { padding-left: 16px; position: relative; }
+.items li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-400); }
+.items b { font-weight: 500; color: var(--ink); }
+.items span { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--blue-100); border: 1px solid var(--blue-200); color: var(--ink); font: 500 12px/1 var(--font-mono); padding: 7px 10px; border-radius: 999px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a, .links span { font: 500 13px var(--font-mono); color: var(--blue-600); text-decoration: none; background: #fff; border: 1px solid var(--blue-200); padding: 7px 11px; border-radius: 8px; overflow-wrap: anywhere; }
+.links a:hover { background: var(--blue-100); }
+.hint { margin: 14px 0 0; font: 400 12px var(--font-mono); color: var(--muted); letter-spacing: .03em; }
+
+@media (min-width: 960px) {
+  .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); }
+  header { grid-column: 1 / -1; }
+  .stage { position: sticky; top: 16px; align-self: start; }
+  .panel { margin-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge { animation: none; }
+  .panel .fade { animation: none; }
+  .node .halo, .node .disc, .edge { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Móstoles, Madrid · Ingeniería Telemática</p>
+    <h1>Gabriel Boadas Moreira</h1>
+    <p class="tagline">Redes, ciberseguridad defensiva, cloud, IA en local y desarrollo full-stack. Pulsa un nodo del mapa para ver el detalle.</p>
+    <button type="button" id="who" class="who" aria-pressed="true">¿Quién soy?</button>
+  </header>
+
+  <div class="stage">
+    <svg id="map" viewBox="0 0 1000 1000" role="group" aria-label="Mapa de nodos del currículum"></svg>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<script>
+/* Contacto: rellena lo que quieras mostrar. Lo que quede vacío no se muestra. */
+const CONTACT = {
+  email: "",      // ej. "nombre@dominio.com"
+  telefono: "",   // ej. "+34 600 000 000"
+  github: "",     // ej. "https://github.com/tu-usuario"
+  linkedin: ""    // ej. "https://www.linkedin.com/in/tu-perfil" (opcional)
+};
+
+const HUB = {
+  id: "perfil", code: "GB", sub: "¿QUIÉN SOY?", name: "¿Quién soy?",
+  title: "¿Quién soy?",
+  text: "Perfil técnico especializado en redes, ciberseguridad defensiva, hardening de páginas web y aplicaciones, infraestructuras cloud y virtualizadas y desarrollo web full-stack. Experiencia práctica en administración de sistemas Linux, despliegue de servicios telemáticos en AWS y entornos virtualizados, programación en varios lenguajes y ejecución local de modelos y agentes de IA para automatización y soporte técnico. Enfoque analítico, rigor técnico y capacidad de resolución de problemas en entornos IT.",
+  formacion: ["Grado en Ingeniería en Tecnologías de Telecomunicación / Ingeniería Telemática", "Universidad de Alcalá (UAH), Madrid"],
+  idiomas: [["Español", "Nativo"], ["Inglés", "C1 · documentación técnica y comunicación profesional"], ["Francés", "B2"]]
+};
+
+const NODES = [
+  { id: "sec", code: "SEC", name: ["Ciberseguridad", "& Hardening"],
+    title: "Ciberseguridad defensiva y hardening web",
+    text: "Hardening de aplicaciones y páginas web, auditoría defensiva de redes y bastionado de sistemas Linux (Kali, Debian, Ubuntu Server).",
+    items: [
+      ["Securización de aplicaciones web", "Medidas de hardening en servidor y capa de aplicación: rutas protegidas con autenticación, gestión segura de sesiones, validación estricta de entradas y consultas SQL parametrizadas contra SQLi y XSS."],
+      ["Bastión y administración Linux", "Configuración segura de Ubuntu Server y Debian, gestión de permisos y servicios de red, y uso de herramientas de auditoría y diagnóstico en Kali Linux."]
+    ],
+    tags: ["Hardening web", "Control de acceso", "Sesiones", "SQLi / XSS", "Kali", "Debian", "Ubuntu Server"] },
+  { id: "net", code: "NET", name: ["Redes", "y Protocolos"],
+    title: "Redes y protocolos",
+    text: "Configuración, diagnóstico y auditoría de infraestructuras de red, con análisis de tráfico y protocolos.",
+    items: [
+      ["Auditoría y diagnóstico de protocolos", "Configuración de topologías de red, captura y análisis empírico de paquetes para verificar TCP/IP, DNS, HTTP y SSH, y detectar fallos o brechas de configuración."]
+    ],
+    tags: ["TCP/IP", "DNS", "HTTP / HTTPS", "SSH", "Análisis de tráfico"] },
+  { id: "cloud", code: "CLD", name: ["Cloud y", "Virtualización"],
+    title: "Cloud y virtualización",
+    text: "Despliegue y gestión de recursos en la nube y administración de entornos virtualizados multi-máquina.",
+    items: [
+      ["Despliegue cloud y entornos virtualizados", "Provisión y gestión de recursos y servicios en AWS y otras plataformas, y laboratorios multi-máquina con redes virtuales, snapshots y aislamiento de servicios."],
+      ["Control de versiones", "Flujo de trabajo colaborativo con Git y GitHub."]
+    ],
+    tags: ["AWS", "VirtualBox", "Redes virtuales", "Snapshots", "Git / GitHub"] },
+  { id: "ai", code: "IA", name: ["IA aplicada", "en local"],
+    title: "Modelos de IA y agentes en local",
+    text: "Instalación, configuración e inferencia de modelos LLM en hardware propio, con agentes de IA integrados en desarrollo y automatización.",
+    items: [
+      ["Infraestructura de IA en local", "Ejecución de modelos de lenguaje directamente en hardware local para garantizar privacidad y control de recursos."],
+      ["Productividad y soporte técnico con agentes", "Integración de agentes de IA en flujos de desarrollo, depuración de código, análisis técnico y automatización de tareas operativas."]
+    ],
+    tags: ["LLMs locales", "Agentes de IA", "Automatización"] },
+  { id: "dev", code: "DEV", name: ["Desarrollo", "y Bases de datos"],
+    title: "Desarrollo full-stack y servicios telemáticos",
+    text: "Python (Flask, APIs REST, POO, automatización), JavaScript (AJAX, jQuery, SSE), C, HTML5, CSS3 y SQL (MariaDB / MySQL con consultas parametrizadas).",
+    items: [
+      ["Arquitectura cliente-servidor y tiempo real", "Aplicaciones web dinámicas conectadas a bases de datos relacionales, con comunicación asíncrona mediante AJAX y flujo de datos en vivo con Server-Sent Events."],
+      ["Servicios y APIs REST", "Interfaces en Python para consumir y publicar endpoints REST, sincronización automática de datos entre dispositivos o emuladores y persistencia transaccional en SQL."],
+      ["Desarrollo modular", "Código limpio en Python, JavaScript y C siguiendo buenas prácticas de ingeniería de software."]
+    ],
+    tags: ["Python", "Flask", "REST", "JavaScript", "jQuery", "AJAX", "SSE", "C", "HTML5 / CSS3", "MariaDB / MySQL"] }
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const panel = document.getElementById("panel");
+const CX = 500, CY = 520, R = 330;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+const pos = NODES.map((n, i) => {
+  const a = (-90 + i * 72) * Math.PI / 180;
+  return { x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) };
+});
+const poly = (k) => pos.map(p => `${CX + (p.x - CX) * k},${CY + (p.y - CY) * k}`).join(" ");
+
+/* Fondo cenital: puntos, anillos pentagonales y marcas de grados */
+const bg = el("g", {}, svg);
+for (let x = 40; x < 1000; x += 40) for (let y = 40; y < 1000; y += 40) el("circle", { cx: x, cy: y, r: 1.6, class: "dot" }, bg);
+[0.36, 0.68, 1.22].forEach(k => el("polygon", { points: poly(k), class: "ring" }, bg));
+el("circle", { cx: CX, cy: CY, r: 455, class: "ring" }, bg);
+for (let d = 0; d < 360; d += 6) {
+  const a = d * Math.PI / 180, long = d % 30 === 0;
+  el("line", { x1: CX + 455 * Math.cos(a), y1: CY + 455 * Math.sin(a), x2: CX + (455 + (long ? 18 : 9)) * Math.cos(a), y2: CY + (455 + (long ? 18 : 9)) * Math.sin(a), class: "tick" }, bg);
+}
+const n = el("text", { x: CX, y: 28, class: "compass" }, bg); n.textContent = "N";
+
+/* Conexiones */
+const edges = [];
+const eg = el("g", {}, svg);
+NODES.forEach((nd, i) => {
+  const j = (i + 1) % 5;
+  edges[i] = el("line", { x1: pos[i].x, y1: pos[i].y, x2: pos[j].x, y2: pos[j].y, class: "edge" }, eg);
+});
+
+/* Nodos */
+const els = {};
+function makeNode(nd, x, y, r, hub) {
+  const g = el("g", { class: "node" + (hub ? " hub" : ""), tabindex: 0, role: "button", transform: `translate(${x} ${y})`, "aria-label": hub ? "¿Quién soy? Perfil, formación e idiomas" : nd.name.join(" ") }, svg);
+  el("circle", { class: "halo", r: r + 16 }, g);
+  el("circle", { class: "disc", r }, g);
+  const c = el("text", { class: "code" }, g); c.textContent = nd.code;
+  if (hub) { const s = el("text", { class: "sub", y: 44 }, g); s.textContent = nd.sub; c.setAttribute("y", -8); }
+  else {
+    const below = y > CY + 100;
+    const base = below ? r + 50 : -(r + 18 + (nd.name.length - 1) * 32);
+    nd.name.forEach((line, k) => { const t = el("text", { class: "name", y: base + k * 32 }, g); t.textContent = line; });
+  }
+  const pick = () => select(current === nd.id ? "perfil" : nd.id, true);
+  g.addEventListener("click", pick);
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  els[nd.id] = g;
+}
+NODES.forEach((nd, i) => makeNode(nd, pos[i].x, pos[i].y, 62, false));
+
+
+/* Panel */
+function contactHtml() {
+  const out = [];
+  if (CONTACT.email) out.push(`<span>${esc(CONTACT.email)}</span>`);
+  if (CONTACT.telefono) out.push(`<span>${esc(CONTACT.telefono)}</span>`);
+  if (CONTACT.github) out.push(`<a href="${esc(CONTACT.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  if (CONTACT.linkedin) out.push(`<a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  return out.length ? `<h3>Contacto</h3><div class="links">${out.join("")}</div>` : "";
+}
+function render(id) {
+  if (id === "perfil") {
+    panel.innerHTML = `<div class="fade">
+      <p class="kicker">Presentación</p>
+      <h2>${esc(HUB.title)}</h2>
+      <p>${esc(HUB.text)}</p>
+      <h3>Formación</h3>
+      <ul class="items"><li><b>${esc(HUB.formacion[0])}</b><br><span>${esc(HUB.formacion[1])}</span></li></ul>
+      <h3>Idiomas</h3>
+      <ul class="tags">${HUB.idiomas.map(l => `<li>${esc(l[0])} · ${esc(l[1])}</li>`).join("")}</ul>
+      ${contactHtml()}
+      <p class="hint">Pulsa uno de los cinco nodos del pentágono para ver el detalle.</p>
+    </div>`;
+    return;
+  }
+  const nd = NODES.find(x => x.id === id);
+  panel.innerHTML = `<div class="fade">
+    <p class="kicker">Competencia · ${esc(nd.code)}</p>
+    <h2>${esc(nd.title)}</h2>
+    <p>${esc(nd.text)}</p>
+    <h3>Experiencia en proyectos</h3>
+    <ul class="items">${nd.items.map(it => `<li><b>${esc(it[0])}.</b> <span>${esc(it[1])}</span></li>`).join("")}</ul>
+    <h3>Tecnologías</h3>
+    <ul class="tags">${nd.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  </div>`;
+}
+let current = "perfil";
+const whoBtn = document.getElementById("who");
+whoBtn.addEventListener("click", () => select("perfil", true));
+function select(id, scroll) {
+  current = id;
+  const idx = NODES.findIndex(x => x.id === id);
+  Object.keys(els).forEach(k => els[k].classList.toggle("sel", k === id));
+  edges.forEach((e, k) => e.classList.toggle("on", idx >= 0 && (k === idx || k === (idx + 4) % 5)));
+  whoBtn.setAttribute("aria-pressed", String(id === "perfil"));
+  render(id);
+  if (scroll && window.matchMedia("(max-width: 959px)").matches) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+select("perfil", false);
+</script>
+</body>
+</html>
